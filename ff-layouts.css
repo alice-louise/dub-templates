@@ -1,0 +1,260 @@
+/* ===== FONT STYLES - DON'T TOUCH ===== */
+.dubsado-form .text-editor{font:400 var(--ff-text-size)/1.8 var(--ff-body-font);color:var(--ninth-color);-webkit-font-smoothing:antialiased}
+.dubsado-form .text-editor span[style]{color:inherit!important;font-size:inherit!important;font-family:inherit!important}
+.dubsado-form .text-editor p{margin:0 0 18px}
+.dubsado-form .text-editor h1{font:400 var(--ff-h1-size)/1.2 var(--ff-heading-font);color:var(--ninth-color);margin:0 0 20px;letter-spacing:0;text-transform:none}
+/* italic words in Heading 1 get the highlight behind them */
+.dubsado-form .text-editor h1 em{font-style:normal;position:relative;display:inline-block;z-index:0}
+.dubsado-form .text-editor h1 em:after{content:"";position:absolute;left:-7%;right:-7%;bottom:-.02em;height:.6em;background:var(--ff-highlight) center/100% 100% no-repeat;z-index:-1}
+.dubsado-form .text-editor h2{font:700 16px/1.8 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ninth-color);margin:0 0 22px}
+.dubsado-form .text-editor h3{font:700 15px/1.6 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ninth-color);margin:0 0 6px}
+.dubsado-form .text-editor h4{font:700 14px/1.8 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ninth-color);margin:0 0 10px}
+.dubsado-form .text-editor a{color:var(--first-color);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){
+  .dubsado-form .text-editor h1{font-size:32px}
+  .dubsado-form .text-editor p{font-size:16px}
+}
+
+/* ===== LIST STYLES - DON'T TOUCH ===== */
+:root{
+  --ff-icon-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M170.718 216.482L141.6 245.6l93.6 93.6 208-208-29.118-29.118L235.2 279.918l-64.482-63.436zM422.4 256c0 91.518-74.883 166.4-166.4 166.4S89.6 347.518 89.6 256 164.482 89.6 256 89.6c15.6 0 31.2 2.082 45.764 6.241L334 63.6C310.082 53.2 284.082 48 256 48 141.6 48 48 141.6 48 256s93.6 208 208 208 208-93.6 208-208h-41.6z'/%3E%3C/svg%3E");
+}
+/* ----- 2.1 - Bulleted list ----- */
+.dubsado-form .text-editor ul{list-style:none;margin:0 0 18px;padding:0;text-align:left}
+.dubsado-form .text-editor ul > li{position:relative;padding:22px 0 22px 40px;border-top:1px solid var(--ff-list-line);font-size:16px;line-height:2}
+.dubsado-form .text-editor ul > li:first-child{border-top:0;padding-top:0}
+.dubsado-form .text-editor ul > li:before{content:"";position:absolute;left:0;top:24px;width:24px;height:24px;background:var(--ff-list-icon);-webkit-mask:var(--ff-icon-check) center/contain no-repeat;mask:var(--ff-icon-check) center/contain no-repeat}
+.dubsado-form .text-editor ul > li:first-child:before{top:2px}
+.dubsado-form .text-editor li > strong:first-child{display:block;font:700 15px/1.6 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;margin:0 0 6px}
+/* ----- 2.2 - Numbered list ----- */
+.dubsado-form .text-editor ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:ff-list-n;text-align:left}
+.dubsado-form .text-editor ol > li{counter-increment:ff-list-n;position:relative;padding-left:70px;margin:0 0 40px;font:700 15px/1.8 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase}
+.dubsado-form .text-editor ol > li:before{content:counter(ff-list-n, decimal-leading-zero);position:absolute;left:0;top:-4px;font:400 42px/1.05 var(--ff-heading-font);color:var(--ff-list-icon);letter-spacing:0}
+.dubsado-form .text-editor ol > li > strong:first-child{display:inline;font:inherit;letter-spacing:inherit;margin:0;color:var(--ff-list-icon)}
+@media (max-width:700px){
+  .dubsado-form .text-editor ol > li{padding-left:0;text-align:center}
+  .dubsado-form .text-editor ol > li:before{position:static;display:block;margin:0 0 6px}
+}
+
+/* ===== SECTION WIDTH AND CODE BLOCKS - DON'T TOUCH ===== */
+.dubsado-form .container-form-element__content{max-width:var(--ff-content-width);margin-left:auto!important;margin-right:auto!important}
+.form-viewer .hide-on-front{display:none}
+.dubsado-form .form-viewer-element:has(> .form-element__content > div > .row-identify){display:none}
+
+/* ===== GENERAL FORM FIELD STYLES - DON'T TOUCH ===== */
+.dubsado-form .form-element__input-label{font:700 13px/1.6 var(--ff-label-font)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ninth-color)!important}
+.dubsado-form input.form-element__input,.dubsado-form textarea{border:1px solid var(--fourth-color)!important;border-radius:0!important;background:var(--tenth-color)!important;font-family:var(--ff-body-font)!important}
+.dubsado-form input.form-element__input:focus,.dubsado-form textarea:focus{border-color:var(--first-color)!important;box-shadow:none!important;outline:none}
+
+/* ===== STYLING PACKAGES - DON'T TOUCH ===== */
+/* ----- 2.1 - Package boxes ----- */
+.dubsado-form .form-package-element{box-sizing:border-box;background:var(--tenth-color);max-width:760px;margin:0 auto 40px;padding:44px 40px 30px;border-top:5px solid var(--ff-package-edge);box-shadow:var(--ff-shadow);text-align:center}
+.dubsado-form .form-package-element:has(.packageSelected){border-top-color:var(--ff-package-selected-edge)}
+/* ----- 2.2 - Package tables ----- */
+.dubsado-form .form-package-element table{width:100%;border-collapse:collapse;margin:10px 0 20px;text-align:left}
+.dubsado-form .form-package-element thead{display:none}
+.dubsado-form .form-package-element td{padding:18px 0!important;border:0!important;border-top:1px solid var(--fourth-color)!important;background:none!important;vertical-align:top;font-size:16px;line-height:1.8}
+.dubsado-form .form-package-element td.packageItemName{width:32%;padding-right:24px!important;font:700 14px/1.7 var(--ff-label-font);letter-spacing:.12em;text-transform:uppercase}
+.dubsado-form .form-package-element td:nth-child(n+3){display:none}
+/* ----- 2.3 - Package buttons ----- */
+.dubsado-form .form-package-element .btn{display:inline-flex;align-items:center;height:45px;padding:0 34px;border:0!important;border-radius:100px;background:var(--ff-package-button)!important;color:var(--tenth-color)!important;font:700 15px var(--ff-label-font);transition:opacity .5s}
+.dubsado-form .form-package-element .btn:hover{opacity:.85}
+.dubsado-form .packageSelected .btn{background:var(--ff-package-selected-button)!important}
+/* ----- 2.4 - Selected package backdrop ----- */
+.dubsado-form .form-viewer-element:has(> .form-element__content > .form-package-element .packageSelected){position:relative;padding-bottom:150px;overflow-x:clip}
+.dubsado-form .form-viewer-element:has(> .form-element__content > .form-package-element .packageSelected):before{content:"";position:absolute;left:0;right:0;top:120px;bottom:0;background:var(--ff-package-selected-block)}
+.dubsado-form .form-viewer-element:has(> .form-element__content > .form-package-element .packageSelected):after{content:var(--ff-package-selected-word);position:absolute;left:0;right:0;bottom:22px;text-align:center;font:400 90px/1.1 var(--ff-heading-font);color:rgba(255,255,255,.6)}
+.dubsado-form .form-viewer-element:has(> .form-element__content > .form-package-element .packageSelected) > .form-element__content{position:relative;z-index:1}
+@media (max-width:700px){
+  .dubsado-form .form-package-element{padding:34px 20px 24px}
+  .dubsado-form .form-package-element td{display:block;width:auto!important;padding:0 0 14px!important;border-top:0!important}
+  .dubsado-form .form-package-element td.packageItemName{padding-top:18px!important;border-top:1px solid var(--fourth-color)!important}
+  .dubsado-form .form-viewer-element:has(> .form-element__content > .form-package-element .packageSelected):after{font-size:54px}
+}
+
+/* ===== PROPOSAL, CONTRACT, INVOICE BAR AND SUBMIT BAR - DON'T TOUCH ===== */
+/* ----- 2.1 - Proposal, contract, invoice bar ----- */
+.client-view-tabs{background:var(--third-color)!important}
+.client-view-tabs-col-label{color:var(--ninth-color)!important;font:700 14px var(--ff-label-font)!important;letter-spacing:.15em;text-transform:uppercase}
+.client-view-tabs-col-label:hover{color:var(--first-color)!important;text-decoration:none}
+.client-view-tabs-col div{display:none}
+/* ----- 2.2 - Submit bar ----- */
+.form-viewer-footer{background:var(--third-color)}
+.submit-form-button{background:var(--first-color)!important;border:0!important;border-radius:100px!important;color:var(--tenth-color)!important;font:700 15px var(--ff-label-font)!important;height:45px;padding:0 34px!important;transition:opacity .5s}
+.submit-form-button:hover{opacity:.85}
+.proposal-total{font:700 14px var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ninth-color)}
+
+/* ===== HERO STYLE 9 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element__content:has(> div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9){max-width:none}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9){grid-template-columns:1fr 1fr!important;gap:0!important;align-items:stretch}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(1){background:var(--ff-hr9-background) center/cover no-repeat;justify-content:center;padding:70px 40px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(1) img{width:min(var(--ff-hr9-photo-size),80%)!important;height:auto!important;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block;margin:0 auto!important;float:none!important}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(2){justify-content:center;padding:60px max(20px, calc(50vw - var(--ff-content-width) / 2)) 60px 60px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(2) .text-editor h4{font:700 16px/1.8 var(--ff-label-font);letter-spacing:0;text-transform:none}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(2) .text-editor h1{font-family:var(--ff-heading-bold-font);margin-bottom:24px}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9){grid-template-columns:minmax(0,1fr)!important}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-hero-style-9) > .container-form-element__column:nth-child(2){padding:50px 20px}
+}
+
+/* ===== CONTENT SECTION STYLE 8 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8){grid-template-columns:minmax(0,1fr) 440px!important;gap:70px!important;align-items:center}
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8){position:relative;overflow-x:clip}
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8):after{content:var(--ff-cs8-edge-word);position:absolute;top:50%;left:calc(50% + var(--ff-content-width) / 2 - 21px);transform:translateY(-50%);writing-mode:vertical-rl;font:400 90px/1 var(--ff-heading-font);color:var(--fourth-color);white-space:nowrap;pointer-events:none}
+/* ----- 2.1 - Text and facts row ----- */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor p{max-width:460px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul{padding:22px 0 0;margin:34px 0 0;border-top:1px solid var(--fourth-color);display:flex;flex-wrap:wrap;max-width:560px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul > li{padding:0 26px 0 0;margin:0 26px 12px 0;border:0;border-right:1px solid var(--fourth-color);font:700 16px/1.5 var(--ff-label-font);max-width:240px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul > li:before{display:none}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul > li:last-child{border-right:0;margin-right:0;padding-right:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul > li > strong:first-child{font-size:12px;line-height:1.8;margin:0 0 4px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(1) .text-editor ul > li em{display:block;font:400 34px/1.15 var(--ff-heading-font);font-style:normal}
+/* ----- 2.2 - Photo on the color block ----- */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2){position:relative;height:500px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2):before{content:"";position:absolute;right:0;top:0;width:300px;height:430px;background:var(--ff-cs8-block);z-index:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2):after{content:"";position:absolute;left:-34px;top:60px;width:150px;height:150px;background:var(--ff-cs8-icon) center/contain no-repeat;z-index:3}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2) .form-image-element{position:absolute;left:0;top:80px;width:370px;z-index:2}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2) .form-image-element:after{content:var(--ff-cs8-signoff);position:absolute;left:150px;top:330px;font:400 76px/1 var(--ff-script-font);color:var(--second-color);padding:.18em .5em .12em;background:var(--ff-highlight) no-repeat 50% 62%/100% 62%;white-space:nowrap;transform:rotate(-5deg)}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2) img{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:50%;display:block;margin:0!important;float:none!important}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8){grid-template-columns:minmax(0,1fr)!important;gap:40px!important}
+  .dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8):after{display:none}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2){height:auto;max-width:420px;margin:0 auto;width:100%;padding:30px 0 90px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2):before{width:66%;height:78%}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2):after{left:-14px;top:0;width:110px;height:110px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2) .form-image-element{position:relative;top:0;width:86%}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-8) > .container-form-element__column:nth-child(2) .form-image-element:after{left:auto;right:0;top:auto;bottom:-70px;font-size:58px}
+}
+
+/* ===== CONTENT SECTION STYLE 9 - DON'T TOUCH ===== */
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9){position:relative;overflow-x:clip}
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9):before{content:"";position:absolute;left:0;top:240px;width:calc(50vw - var(--ff-content-width) / 2 + 230px);height:62%;max-height:640px;background:var(--ff-cs9-photo) center/cover;box-shadow:var(--ff-shadow);z-index:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9){grid-template-columns:repeat(2,minmax(0,510px))!important;gap:40px!important;justify-content:center;align-items:start;position:relative;z-index:1}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9) > .container-form-element__column{box-sizing:border-box;background:var(--tenth-color);padding:54px 54px 30px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9) > .container-form-element__column:nth-child(2){margin-top:90px}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9){grid-template-columns:minmax(0,1fr)!important}
+  .dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9):before{display:none}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9) > .container-form-element__column:nth-child(2){margin-top:0}
+}
+@media (max-width:700px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-9) > .container-form-element__column{padding:30px 22px}
+}
+
+/* ===== TIMELINE STYLE 4 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4){grid-template-columns:420px minmax(0,1fr)!important;gap:56px!important;align-items:start}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(1){align-items:flex-end;text-align:right}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(1) img{width:280px!important;height:280px!important;object-fit:cover;border-radius:50%;margin:0 40px 40px 0!important;float:none!important;display:block}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(1) .text-editor h1{text-transform:uppercase}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(2){box-sizing:border-box;background:var(--ff-t4-box);padding:66px 60px 26px;margin-top:40px}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4){grid-template-columns:minmax(0,1fr)!important;gap:40px!important}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(1){align-items:center;text-align:center}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(1) img{margin:0 0 30px!important;width:240px!important;height:240px!important}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(2){margin-top:0}
+}
+@media (max-width:700px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-timeline-style-4) > .container-form-element__column:nth-child(2){padding:44px 22px 10px}
+}
+
+/* ===== PORTFOLIO STYLE 3 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3){gap:34px!important}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-viewer__form-elements-list{display:flex;flex-direction:column;gap:34px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-image-element{position:relative;height:var(--ff-p3-height);overflow:hidden;box-shadow:var(--ff-shadow);background:var(--third-color)}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) img{display:block;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;float:none!important;transform:translate3d(0,0,0);transition:transform 1.2s ease-out;backface-visibility:hidden}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-image-element{cursor:ns-resize}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-image-element:hover img{transform:translate3d(0,calc(-100% + var(--ff-p3-height)),0);transition:transform var(--ff-p3-speed) linear;will-change:transform}
+}
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-image-element{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) img{transform:none;transition:none}
+}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:700px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3){grid-template-columns:minmax(0,1fr)!important}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-portfolio-style-3) .form-image-element{--ff-p3-height:var(--ff-p3-phone-height)}
+}
+
+/* ===== CONTENT SECTION STYLE 10 - DON'T TOUCH ===== */
+:root{
+  --ff-icon-workflow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='8' width='14' height='10' rx='2'/%3E%3Crect x='28' y='20' width='14' height='10' rx='2'/%3E%3Crect x='6' y='32' width='14' height='10' rx='2'/%3E%3Cpath d='M20 13h4a4 4 0 0 1 4 4v3M28 25h-4a4 4 0 0 0-4 4v3'/%3E%3C/svg%3E");
+  --ff-icon-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 419.5 178.6'%3E%3Cpath fill='%23fff' d='M6.3 77.7h282.6v23.2H6.3z'/%3E%3Cpath fill='%23fff' d='M413.2 89.3l-142.3 82.2V7.1z'/%3E%3C/svg%3E");
+}
+/* ----- 2.1 - Photo and heading ----- */
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10){position:relative;overflow-x:clip}
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10):before{content:"";position:absolute;left:max(0px, calc(50vw - var(--ff-content-width) / 2 - 70px));right:0;top:60px;height:560px;background:var(--ff-cs10-block)}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10){grid-template-columns:440px minmax(0,1fr)!important;gap:70px!important;align-items:start;position:relative;z-index:1}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10) > .container-form-element__column:nth-child(1) img{width:100%!important;height:auto!important;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;box-shadow:var(--ff-shadow);display:block;margin:0!important;float:none!important}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10) > .container-form-element__column:nth-child(2){padding-top:70px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10) > .container-form-element__column:nth-child(2) .text-editor h1{font-size:52px;max-width:460px}
+/* ----- 2.2 - The panel in the next container ----- */
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .container-form-element__column{position:relative;z-index:2;box-sizing:border-box;background:var(--ff-cs10-panel);margin:-230px 0 0 200px;padding:34px 46px 30px}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px;margin:0}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li, .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:first-child{min-height:110px;padding:30px 0 30px 150px;border-top:0;font-size:16px;line-height:1.8}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:nth-child(n+3){border-top:2px solid var(--tenth-color)}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:before, .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:first-child:before{top:30px;width:110px;height:110px;border-radius:50%;-webkit-mask:none;mask:none;background:var(--ff-icon-workflow) center/46% no-repeat;background-color:var(--ff-cs10-icon-1)}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:nth-child(4n+2):before{background-color:var(--ff-cs10-icon-2)}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:nth-child(4n+3):before{background-color:var(--ff-cs10-icon-3)}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:nth-child(4n+4):before{background-color:var(--ff-cs10-icon-4)}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li > strong:first-child{font-size:14px;line-height:1.8}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li a{position:absolute;left:90px;top:58px;width:44px;height:44px;border-radius:50%;background:var(--first-color) var(--ff-icon-arrow) center/20px no-repeat;font-size:0;color:transparent;text-decoration:none}
+.dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor > div > p{text-align:center;margin:20px 0 0;font:700 14px/1.8 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10){grid-template-columns:minmax(0,1fr)!important;gap:40px!important}
+  .dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10):before{left:0;right:0;top:0;height:420px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10) > .container-form-element__column:nth-child(1){max-width:340px;margin:0 auto;width:100%}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-10) > .container-form-element__column:nth-child(2){padding-top:0}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .container-form-element__column{margin:30px 0 0}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul{display:block}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:nth-child(n+2){border-top:2px solid var(--tenth-color)}
+}
+@media (max-width:700px){
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .container-form-element__column{padding:16px 20px}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li, .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:first-child{padding-left:110px;min-height:80px}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:before, .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li:first-child:before{width:80px;height:80px}
+  .dubsado-form .form-viewer__form-elements-list--root > .form-viewer-element:has(.row-identify.ff-content-style-10) + .form-viewer-element .text-editor ul > li a{left:62px;top:48px;width:34px;height:34px;background-size:14px}
+}
+
+/* ===== CONTENT SECTION STYLE 11 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-11) > .container-form-element__column:nth-child(1) .text-editor ul{padding:22px 0 0;margin:34px auto 0;border-top:1px solid var(--fourth-color);display:flex;justify-content:center;flex-wrap:wrap;max-width:760px;text-align:center}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-11) > .container-form-element__column:nth-child(1) .text-editor ul > li{flex:1 1 200px;padding:0 26px;border:0;border-right:1px solid var(--fourth-color);font-size:16px;line-height:1.8}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-11) > .container-form-element__column:nth-child(1) .text-editor ul > li:last-child{border-right:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-11) > .container-form-element__column:nth-child(1) .text-editor ul > li:before{display:none}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-11) > .container-form-element__column:nth-child(1) .text-editor ul > li > strong:first-child{font:400 34px/1.15 var(--ff-heading-font);letter-spacing:0;text-transform:none;margin:0 0 6px}
+
+/* ===== FAQ STYLE 4 - DON'T TOUCH ===== */
+.dubsado-form .custom-background__color:has(> .container-form-element__content > div > .container-form-element > .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4){overflow-x:clip}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1){position:relative}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) .form-image-element{height:calc(var(--ff-faq4-strip) - 160px)}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) img{position:absolute;top:0;left:calc(50% - 50vw + 20px);width:calc(100vw - 40px)!important;max-width:none!important;height:var(--ff-faq4-strip)!important;object-fit:cover;margin:0!important;float:none!important}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child{position:relative;z-index:2;box-sizing:border-box;background:var(--tenth-color);max-width:995px;margin:0 auto;padding:110px 110px 70px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child:before{content:var(--ff-faq4-word);position:absolute;left:0;right:0;top:50px;text-align:center;font:400 90px/1.1 var(--ff-heading-font);color:var(--fourth-color)}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor{position:relative}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor h1{font-size:40px;margin:0 auto 56px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor h3{font-size:16px;line-height:1.8;padding:14px 0 6px;border-top:1px solid var(--fourth-color);margin:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor h1 + h3{border-top:0}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor h3 + p{padding:0 63px 20px 0;margin:0}
+@media (max-width:900px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child{padding:90px 40px 56px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) img{height:420px!important}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) .form-image-element{height:300px}
+}
+@media (max-width:700px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child{padding:80px 20px 44px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child:before{font-size:64px}
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-faq-style-4) > .container-form-element__column:nth-child(1) > .form-viewer__form-elements-list > .form-viewer-element:last-child .text-editor h3 + p{padding-right:0}
+}
+
+/* ===== CONTENT SECTION STYLE 12 - DON'T TOUCH ===== */
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) img{width:200px!important;height:200px!important;object-fit:cover;object-position:50% 20%;border-radius:50%;margin:0 auto 32px!important;float:none!important;display:block}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) .text-editor ol{margin:40px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;text-align:center}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) .text-editor ol > li{background:var(--tenth-color);padding:40px 26px 30px;margin:0;font:400 16px/1.8 var(--ff-body-font);letter-spacing:0;text-transform:none}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) .text-editor ol > li:before{position:static;display:block;margin:0 0 12px;line-height:1}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) .text-editor ol > li > strong:first-child{display:block;font:700 14px/1.8 var(--ff-label-font);letter-spacing:.15em;text-transform:uppercase;color:var(--ninth-color);margin:0 0 6px}
+.dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1):after{content:var(--ff-cs12-signoff);align-self:center;margin-top:40px;font:400 60px/1 var(--ff-script-font);color:var(--second-color);padding:.18em .5em .12em;background:var(--ff-highlight) no-repeat 50% 62%/100% 62%;transform:rotate(-5deg)}
+@media (max-width:700px){
+  .dubsado-form .container-form-element:has(> .container-form-element__column:first-child > .form-viewer__form-elements-list > .form-viewer-element > .form-element__content > div > .row-identify.ff-content-style-12) > .container-form-element__column:nth-child(1) .text-editor ol{grid-template-columns:minmax(0,1fr)}
+}
