@@ -111,9 +111,25 @@ pointer-events:none;
     height: 0px;
 }
 
+/* Dubsado's current form view (.form-viewer): when a hidden column shares a container
+   row with a column that stays visible (the question, or text shown for every answer),
+   the row must keep its height, or the visible column spills out and the sections below
+   draw on top of it. Hidden columns still collapse to 0. */
+.form-viewer .remove-padding {
+    height: auto !important;
+}
+
 .remove-padding {
     padding: 0px!important;
     height: 0px;
+}
+
+/* Dubsado's current form view (.form-viewer): when a hidden column shares a container
+   row with a column that stays visible (the question, or text shown for every answer),
+   the row must keep its height, or the visible column spills out and the sections below
+   draw on top of it. Hidden columns still collapse to 0. */
+.form-viewer .remove-padding {
+    height: auto !important;
 }
 
 .spacer-small {
